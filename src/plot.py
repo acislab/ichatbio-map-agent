@@ -26,13 +26,15 @@ class PropertyPaths(BaseModel):
 
 def trace_path_in_schema(schema: dict, target_path: list[str], index=0):
     if index < len(target_path):
-        match schema.get("type"):
-            case "object":
-                next_property = schema["properties"].get(target_path[index])
-                if next_property:
-                    return trace_path_in_schema(next_property, target_path, index + 1)
-            case "array":
-                return trace_path_in_schema(schema["items"], target_path, index)
+        schema_type = schema.get("type")
+        # Handle objects (with or without explicit type field)
+        if schema_type == "object" or (schema_type is None and "properties" in schema):
+            next_property = schema.get("properties", {}).get(target_path[index])
+            if next_property:
+                return trace_path_in_schema(next_property, target_path, index + 1)
+        # Handle arrays
+        elif schema_type == "array" and "items" in schema:
+            return trace_path_in_schema(schema["items"], target_path, index)
 
     return target_path[:index], schema
 
@@ -50,10 +52,18 @@ def make_validated_response_model(
             )
 
         terminal_type = terminal_schema.get("type")
+        
+        # If no type but has properties, it's an object - path is incomplete
         if terminal_type is None:
-            raise ValueError(
-                f'Path {trace} in the schema does not have a "type" field'
-            )
+            if "properties" in terminal_schema:
+                available_props = list(terminal_schema.get("properties", {}).keys())
+                raise ValueError(
+                    f'Path {trace} points to an object, not a scalar value. Available properties: {available_props}. Please extend the path to point to a scalar property.'
+                )
+            else:
+                raise ValueError(
+                    f'Path {trace} in the schema does not have a "type" field and is not a recognized schema structure'
+                )
         
         if terminal_type not in allowed_types:
             raise ValueError(
@@ -82,9 +92,13 @@ SYSTEM_PROMPT = """\
 Your task is to look at a JSON schema and map paths in the schema to variables that the user is interested in, as 
 defined by a provided data model.
 
-A path is a list of property names that point to a scalar property. For example,
+A path is a list of property names that point to a scalar property (string, number, or integer). 
+The path must end at a scalar value, not an object or array. For example,
 
 latitude: ["records", "data", "geo", "latitude"]
+
+If you need to access a property inside an object (like "T2M" inside "nasaPowerProperties"), 
+you must include the full path: ["nasaPowerProperties", "T2M"], not just ["nasaPowerProperties"].
 """
 
 
