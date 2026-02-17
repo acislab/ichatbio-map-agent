@@ -44,13 +44,18 @@ def make_validated_response_model(
         trace, terminal_schema = trace_path_in_schema(schema, path)
 
         if trace != path:
-            terminal_type = terminal_schema["type"]
+            terminal_type = terminal_schema.get("type", "unknown")
             raise ValueError(
                 f'Path does not exist in provided schema. Tip: {terminal_type} at path {trace} does not contain a property named "{path[len(trace)]}"'
             )
 
-        if terminal_schema["type"] not in allowed_types:
-            terminal_type = terminal_schema["type"]
+        terminal_type = terminal_schema.get("type")
+        if terminal_type is None:
+            raise ValueError(
+                f'Path {trace} in the schema does not have a "type" field'
+            )
+        
+        if terminal_type not in allowed_types:
             raise ValueError(
                 f'Path {trace} in the schema has invalid type "{terminal_type}"; expected {allowed_types}'
             )
