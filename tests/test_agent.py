@@ -48,9 +48,9 @@ async def test_make_geojson(context, messages, httpx_mock):
         ProcessLogResponse(
             text="Using the following property paths",
             data={
-                "latitude": ["points", "latitude"],
-                "longitude": ["points", "longitude"],
-                "color_by": ["points", "size"],
+                "latitude": "points.latitude",
+                "longitude": "points.longitude",
+                "color_by": "points.size",
             },
         ),
         ArtifactResponse(

@@ -34,7 +34,8 @@ class MapAgent(IChatBioAgent):
             name="Map Agent",
             description="Visualizes geographic data on interactive maps.",
             icon=None,
-            url="http://localhost:9999",
+            documentation_url="https://github.com/acislab/ichatbio-map-agent",
+            url=None,
             entrypoints=[
                 AgentEntrypoint(
                     id="plot",
@@ -65,9 +66,9 @@ class MapAgent(IChatBioAgent):
                     await process.log(
                         "Using the following property paths",
                         data={
-                            "latitude": paths.latitude,
-                            "longitude": paths.longitude,
-                            "color_by": paths.color_by,
+                            "latitude": ".".join(paths.latitude),
+                            "longitude": ".".join(paths.longitude),
+                            "color_by": ".".join(paths.color_by),
                         },
                     )
                     latitudes = read_path(content, paths.latitude)
