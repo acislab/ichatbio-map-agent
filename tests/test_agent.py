@@ -1,3 +1,5 @@
+import json
+
 import ichatbio.types
 import pytest
 from ichatbio.agent_response import (
@@ -39,25 +41,48 @@ async def test_make_geojson(context, messages, httpx_mock):
     messages: list[ResponseMessage]
 
     # We can test all the agent's responses at once
-    assert messages == [
-        ProcessBeginResponse(summary="Creating map data", data=None),
-        ProcessLogResponse(
-            text="Retrieving artifact #0000 content from https://artifact.test",
-            data=None,
-        ),
-        ProcessLogResponse(
-            text="Using the following property paths",
-            data={
-                "latitude": "points.latitude",
-                "longitude": "points.longitude",
-                "color_by": "points.size",
-            },
-        ),
-        ArtifactResponse(
-            mimetype="application/json",
-            description="GeoJSON points extracted from artifact #0000",
-            uris=None,
-            content=b'{"type": "FeatureCollection", "features": [{"type": "Feature", "id": 0, "geometry": {"type": "Point", "coordinates": [10.7, 53.1]}, "properties": {"value": 1.0}}, {"type": "Feature", "id": 1, "geometry": {"type": "Point", "coordinates": [5.5, 3.3]}, "properties": {"value": 2.0}}, {"type": "Feature", "id": 2, "geometry": {"type": "Point", "coordinates": [70.0, 59.5]}, "properties": {"value": 3.0}}]}',
-            metadata={"format": "geojson"},
-        ),
-    ]
+    match messages:
+        case [
+            ProcessBeginResponse(summary="Creating map data"),
+            ProcessLogResponse(text="Retrieving artifact #0000 content from https://artifact.test"),
+            ProcessLogResponse(text="Generating JQ query string"),
+            ProcessLogResponse(text=plan),
+            ProcessLogResponse(text="Generated JQ query", data={"query_string": query_string}),
+            ProcessLogResponse(text="JQ query extracted 3 geographic points"),
+            ArtifactResponse(
+                mimetype="application/json",
+                description="GeoJSON points extracted from artifact #0000",
+                uris=None,
+                content=raw_content,
+                metadata={"format": "geojson"},
+            )
+        ]:
+            assert plan.startswith("*Plan to extract map data: ") and len(plan) > len("*Plan to extract map data: ")
+            assert query_string.startswith(".points[]")
+
+            content = json.loads(raw_content.decode("utf-8"))
+            assert content == {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "id": 0,
+                        "geometry": {"coordinates": [10.7, 53.1], "type": "Point"},
+                        "properties": {'value': 1},
+                        "type": 'Feature'
+                    },
+                    {
+                        "id": 1,
+                        "geometry": {"coordinates": [5.5, 3.3], "type": "Point"},
+                        "properties": {"value": 2},
+                        "type": "Feature"
+                    },
+                    {
+                        "id": 2,
+                        "geometry": {"coordinates": [70.0, 59.5], "type": "Point"},
+                        "properties": {"value": 3},
+                        "type": 'Feature'
+                    }
+                ]
+            }
+        case _:
+            pytest.fail()

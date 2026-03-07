@@ -9,14 +9,8 @@ from ichatbio.types import AgentCard, AgentEntrypoint, Artifact
 from pydantic import BaseModel
 from starlette.applications import Starlette
 
-from plot import (
-    select_properties,
-    PropertyPaths,
-    GiveUp,
-    read_path,
-    render_points_as_geojson,
-)
-from util import retrieve_artifact_content, extract_json_schema
+from plot import render_points_as_geojson
+from procedures import extract_map_data_from_json, retrieve_artifact_content, extract_json_schema
 
 
 class Parameters(BaseModel):
@@ -47,50 +41,31 @@ class MapAgent(IChatBioAgent):
 
     @override
     async def run(
-        self,
-        context: ResponseContext,
-        request: str,
-        entrypoint: str,
-        params: Parameters,
+            self,
+            context: ResponseContext,
+            request: str,
+            entrypoint: str,
+            params: Parameters,
     ):
         # Start a process to log the agent's actions
         async with context.begin_process(summary="Creating map data") as process:
             process: IChatBioAgentProcess
 
-            content = await retrieve_artifact_content(params.artifact, process)
-            schema = extract_json_schema(content)
+            source_artifact = params.artifact
+            source_content = await retrieve_artifact_content(source_artifact, process)
+            schema = extract_json_schema(source_content)
 
-            match await select_properties(request, schema):
-                case PropertyPaths() as paths:
-                    # TODO: do all of these at the same time to ensure alignment
-                    await process.log(
-                        "Using the following property paths",
-                        data={
-                            "latitude": ".".join(paths.latitude),
-                            "longitude": ".".join(paths.longitude),
-                            "color_by": ".".join(paths.color_by),
-                        },
-                    )
-                    latitudes = read_path(content, paths.latitude)
-                    longitudes = read_path(content, paths.longitude)
-                    if paths.color_by:
-                        extra_values = read_path(content, paths.color_by)
-                    else:
-                        extra_values = None
+            map_data = await extract_map_data_from_json(request, source_content, schema, source_artifact, process)
+            if map_data is None:
+                return
 
-                    coords = list(zip(latitudes, longitudes))
-                    geo = render_points_as_geojson(coords, extra_values)
-
-                    await process.create_artifact(
-                        mimetype="application/json",
-                        description=f"GeoJSON points extracted from artifact {params.artifact.local_id}",
-                        content=json.dumps(geo).encode("utf-8"),
-                        metadata={"format": "geojson"},
-                    )
-
-                case GiveUp(reason=reason):
-                    await process.log(f"Failed to generate map parameters: {reason}")
-                    return
+            geojson_data = render_points_as_geojson(map_data)
+            await process.create_artifact(
+                mimetype="application/json",
+                description=f"GeoJSON points extracted from artifact {params.artifact.local_id}",
+                content=json.dumps(geojson_data).encode("utf-8"),
+                metadata={"format": "geojson"},
+            )
 
 
 def create_app() -> Starlette:

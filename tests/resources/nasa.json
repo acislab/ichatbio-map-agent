@@ -1,0 +1,401 @@
+[
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-19",
+    "originalDate": "2007-06-19/2007-06-19",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-19",
+            "value": 28.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-19",
+    "originalDate": "2007-06-19/2007-06-19",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-19",
+            "value": 28.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 0.9166666667,
+    "decimalLongitude": 19.1,
+    "eventDate": "1940-01-01",
+    "originalDate": "1940",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-19",
+    "originalDate": "2007-06-19/2007-06-19",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-19",
+            "value": 28.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-20",
+    "originalDate": "2007-06-20/2007-06-20",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-20",
+            "value": 24.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 37.62229,
+    "decimalLongitude": -120.5268,
+    "eventDate": "2004-05-03",
+    "originalDate": "2004-05-03/2004-05-03",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 37.5,
+        "longitude": -120.625,
+        "data": [
+          {
+            "date": "2004-05-03",
+            "value": 25.72998046875
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-22",
+    "originalDate": "2007-06-22/2007-06-22",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-22",
+            "value": 25.52001953125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 37.51121,
+    "decimalLongitude": -120.39391,
+    "eventDate": "2004-05-04",
+    "originalDate": "2004-05-04/2004-05-04",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 37.5,
+        "longitude": -120.625,
+        "data": [
+          {
+            "date": "2004-05-04",
+            "value": 25.02001953125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-21",
+    "originalDate": "2007-06-21/2007-06-21",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-21",
+            "value": 26.219970703125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 37.6744888,
+    "decimalLongitude": -122.06345,
+    "eventDate": "2006-08-28",
+    "originalDate": "2006-08-28/2006-08-28",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 37.5,
+        "longitude": -121.875,
+        "data": [
+          {
+            "date": "2006-08-28",
+            "value": 20.28997802734375
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-20",
+    "originalDate": "2007-06-20/2007-06-20",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-20",
+            "value": 24.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 37.51207,
+    "decimalLongitude": -120.39844,
+    "eventDate": "2004-05-04",
+    "originalDate": "2004-05-04/2004-05-04",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 37.5,
+        "longitude": -120.625,
+        "data": [
+          {
+            "date": "2004-05-04",
+            "value": 25.02001953125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 40.2026,
+    "decimalLongitude": -122.21628,
+    "eventDate": "2007-06-21",
+    "originalDate": "2007-06-21/2007-06-21",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-21",
+            "value": 26.219970703125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 39.5297,
+    "decimalLongitude": -119.81278,
+    "eventDate": "1941-01-04",
+    "originalDate": "1941-01-04/1941-01-04",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 40.09325,
+    "decimalLongitude": -122.22687,
+    "eventDate": "2007-06-19",
+    "originalDate": "2007-06-19/2007-06-19",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40,
+        "longitude": -122.5,
+        "data": [
+          {
+            "date": "2007-06-19",
+            "value": 28.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": -19.33152,
+    "decimalLongitude": 47.26593,
+    "eventDate": "2006-02-15",
+    "originalDate": "2006-02-15/2006-02-15",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": -19.5,
+        "longitude": 47.5,
+        "data": [
+          {
+            "date": "2006-02-15",
+            "value": 17.3800048828125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": -3.6951992511,
+    "decimalLongitude": 143.6334228515,
+    "eventDate": "1969-08-06",
+    "originalDate": "1969-08-06/1969-08-06",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 37.674352,
+    "decimalLongitude": -119.781173,
+    "eventDate": "1914-11-25",
+    "originalDate": "1914-11-25/1914-11-25",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 0.9166666667,
+    "decimalLongitude": 19.1,
+    "eventDate": "1939-01-01",
+    "originalDate": "1939",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 0.9166666667,
+    "decimalLongitude": 19.1,
+    "eventDate": "1939-01-01",
+    "originalDate": "1939",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 40.053,
+    "decimalLongitude": -122.1008,
+    "eventDate": "1912-06-11",
+    "originalDate": "1912-06-11/1912-06-11",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 51.2166666667,
+    "decimalLongitude": 4.4166666667,
+    "eventDate": "1983-04-13",
+    "originalDate": "1983-04-13",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 51,
+        "longitude": 4.375,
+        "data": [
+          {
+            "date": "1983-04-13",
+            "value": 5.82000732421875
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 40.44334,
+    "decimalLongitude": -121.39613,
+    "eventDate": "1924-07-30",
+    "originalDate": "1924-07-30/1924-07-30",
+    "nasaPowerProperties": null
+  },
+  {
+    "decimalLatitude": 40.32251,
+    "decimalLongitude": -122.1783,
+    "eventDate": "2007-05-28",
+    "originalDate": "2007-05-28/2007-05-28",
+    "nasaPowerProperties": [
+      {
+        "parameter": "T2M",
+        "parameter_description": "Temperature at 2 Meters",
+        "frequency": "daily",
+        "latitude": 40.5,
+        "longitude": -121.875,
+        "data": [
+          {
+            "date": "2007-05-28",
+            "value": 19.6300048828125
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "decimalLatitude": 39.5297,
+    "decimalLongitude": -119.81278,
+    "eventDate": "1941-01-04",
+    "originalDate": "1941-01-04/1941-01-04",
+    "nasaPowerProperties": null
+  }
+]
