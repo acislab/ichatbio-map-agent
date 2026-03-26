@@ -4,19 +4,8 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3530a033-dee1-4af2-91d8-f9f276ce09b6" name="Changes" comment="Metadata">
-      <change afterPath="$PROJECT_DIR$/src/parse.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/procedures.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/resources/inaturalist_rattus_rattus.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/resources/nasa.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_procedures.py" afterDir="false" />
+    <list default="true" id="3530a033-dee1-4af2-91d8-f9f276ce09b6" name="Changes" comment="Use JQ to extract point data">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/agent.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/agent.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/plot.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/plot.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/util.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/util.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/conftest.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_agent.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_agent.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_plot.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_plot.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,7 +13,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="35" />
+    <option name="cachedIndexableFilesCount" value="43" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -41,45 +30,45 @@
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="3AdJI8ssJzQjLLCxlNkcH23ZMsB" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python tests.Python tests for tests.test_agent.test_make_geojson.executor": "Debug",
-    "Python tests.Python tests for tests.test_plot.test_extract_points.executor": "Debug",
-    "Python tests.Python tests for tests.test_plot.test_missing_properties.executor": "Run",
-    "Python tests.Python tests for tests.test_plot.test_model.executor": "Run",
-    "Python tests.Python tests for tests.test_plot.test_read_complicated_path.executor": "Run",
-    "Python tests.Python tests for tests.test_plot.test_read_complicated_path_with_string_values.executor": "Debug",
-    "Python tests.Python tests for tests.test_plot.test_read_path_from_list_as_root.executor": "Run",
-    "Python tests.Python tests for tests.test_plot.test_render_points_as_geojson.executor": "Run",
-    "Python tests.Python tests for tests.test_procedures.test_example_data.executor": "Run",
-    "Python tests.Python tests in test_agent.py.executor": "Run",
-    "Python tests.Python tests in test_plot.py.executor": "Run",
-    "Python tests.pytest in test_agent.py.executor": "Run",
-    "Python.plot.executor": "Run",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python tests.Python tests for tests.test_agent.test_make_geojson.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.Python tests for tests.test_plot.test_extract_points.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.Python tests for tests.test_plot.test_missing_properties.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for tests.test_plot.test_model.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for tests.test_plot.test_read_complicated_path.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for tests.test_plot.test_read_complicated_path_with_string_values.executor&quot;: &quot;Debug&quot;,
+    &quot;Python tests.Python tests for tests.test_plot.test_read_path_from_list_as_root.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for tests.test_plot.test_render_points_as_geojson.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests for tests.test_procedures.test_example_data.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests in test_agent.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.Python tests in test_plot.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python tests.pytest in test_agent.py.executor&quot;: &quot;Run&quot;,
+    &quot;Python.plot.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Python tests.Python tests for tests.test_agent.test_make_geojson">
     <configuration name="Python tests for tests.test_agent.test_make_geojson" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="ichatbio-map-agent" />
@@ -196,7 +185,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1772916437405</updated>
-      <workItem from="1772916441721" duration="7838000" />
+      <workItem from="1772916441721" duration="7924000" />
+      <workItem from="1772925692707" duration="70000" />
     </task>
     <task id="LOCAL-00001" summary="Update to SDK 0.2.6, prettier logs">
       <option name="closed" value="true" />
@@ -214,7 +204,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772917232855</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Use JQ to extract point data">
+      <option name="closed" value="true" />
+      <created>1772925029738</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1772925029738</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -223,7 +221,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Update to SDK 0.2.6, prettier logs" />
     <MESSAGE value="Metadata" />
-    <option name="LAST_COMMIT_MESSAGE" value="Metadata" />
+    <MESSAGE value="Use JQ to extract point data" />
+    <option name="LAST_COMMIT_MESSAGE" value="Use JQ to extract point data" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/ichatbio_map_agent$plot.coverage" NAME="plot Coverage Results" MODIFIED="1772917136263" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
