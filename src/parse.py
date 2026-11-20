@@ -4,6 +4,8 @@ from typing import Union
 
 import instructor
 import jq
+
+from util import Data
 from ichatbio.types import Artifact
 from instructor import AsyncInstructor
 from instructor.exceptions import InstructorRetryException
@@ -11,14 +13,14 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel, Field, field_validator
 
 from plot import LabeledGeoPoint
-from util import JSON
 
 MAX_CHARACTERS_TO_SHOW_AI = 1024 * 10
 MAX_SOURCE_PREVIEW_SIZE = 500
 
 NONE = object()
 
-def contains_non_null_content(content: JSON):
+
+def contains_non_null_content(content: Data):
     """
     Returns True only if the JSON-serializable content contains a non-empty value. For example, returns True for [[1]]
     and False for [[]].
@@ -42,10 +44,12 @@ class JQQuery(BaseModel):
         description="A JQ query string to process the json artifact.",
     )
 
+
 class GiveUp(BaseModel):
     reason: str
 
-def _make_validating_response_model(source_content: JSON, results_box: list[list[LabeledGeoPoint] | None]):
+
+def _make_validating_response_model(source_content: Data, results_box: list):
     class ValidatedJQQuery(JQQuery):
         @field_validator("jq_query_string", mode="after")
         @classmethod
@@ -96,7 +100,7 @@ def _make_validating_response_model(source_content: JSON, results_box: list[list
 
 
 async def _generate_and_run_jq_query(
-    system_prompt: str, request: str, schema: dict, source_content: JSON, source_artifact: Artifact
+    system_prompt: str, request: str, schema: dict, source_content: Data, source_artifact: Artifact
 ) -> tuple[JQQuery | GiveUp, list[LabeledGeoPoint] | None]:
     source_meta = source_artifact.model_dump_json()
     preview = json.dumps(source_content)[:MAX_SOURCE_PREVIEW_SIZE]
@@ -126,11 +130,11 @@ async def _generate_and_run_jq_query(
     try:
         client: AsyncInstructor = instructor.from_openai(AsyncOpenAI())
         result = await client.chat.completions.create(
-            model="gpt-4.1-unfiltered",
+            model="gpt-5.6-terra",
             temperature=0,
             response_model=response_model,
             messages=messages,
-            max_retries=2,
+            max_retries=5,
         )
     except InstructorRetryException as e:
         logging.warning("Failed to generate JQ query string", e)

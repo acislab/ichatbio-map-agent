@@ -150,3 +150,15 @@ async def test_example_data(process, artifact):
         LabeledGeoPoint(latitude=55.8412032202, longitude=37.610068256, value=3),
         LabeledGeoPoint(latitude=55.8381801362, longitude=37.610570426, value=3)
     ]
+
+@pytest.mark.asyncio
+async def test_gbif_data(process, artifact):
+    content = json.loads(resource("gbif_bears.json"))
+    schema = extract_json_schema(content)
+    map_data = await extract_map_data_from_json("Extract point data", content, schema, artifact, process)
+
+    assert map_data == [
+        LabeledGeoPoint(latitude=46.76289, longitude=10.08991, value=None),
+        LabeledGeoPoint(latitude=52.87748, longitude=-118.183382, value=None),
+        LabeledGeoPoint(latitude=42.57, longitude=1.23, value=None)
+    ]

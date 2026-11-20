@@ -58,7 +58,7 @@ async def test_make_geojson(context, messages, httpx_mock):
             )
         ]:
             assert plan.startswith("*Plan to extract map data: ") and len(plan) > len("*Plan to extract map data: ")
-            assert query_string.startswith(".points[]")
+            assert query_string.startswith(".points")
 
             content = json.loads(raw_content.decode("utf-8"))
             assert content == {

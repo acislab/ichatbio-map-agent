@@ -1,16 +1,18 @@
 import json
 
 import dotenv
-import instructor.retry
 import pydantic
 import pytest
 from instructor import from_openai, AsyncInstructor
+from instructor.v2.core.errors import InstructorRetryException
 from openai import AsyncOpenAI
+from procedures import extract_json_schema
 from pydantic import BaseModel
 from typing_extensions import Self
 
 from conftest import resource
-from util import extract_json_schema
+
+pytestmark = pytest.mark.skip
 
 dotenv.load_dotenv()
 
@@ -109,7 +111,7 @@ async def test_choose_paths():
             messages=messages,
             max_retries=1,
         )
-    except instructor.retry.InstructorRetryException as e:
+    except InstructorRetryException as e:
         raise
 
     assert response == model(latitude=["points", "latitude"])

@@ -4,7 +4,7 @@ from plot import LabeledGeoPoint, render_points_as_geojson
 
 
 @pytest.mark.asyncio
-async def test_render_points_as_geojson(process, artifact):
+async def test_render_points_as_geojson(process):
     geo = render_points_as_geojson([
         LabeledGeoPoint(latitude=53.1, longitude=10.7, value=0.1),
         LabeledGeoPoint(latitude=3.3, longitude=5.5, value=0.2),

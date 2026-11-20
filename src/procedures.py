@@ -9,7 +9,7 @@ from instructor.exceptions import InstructorRetryException
 
 from parse import _generate_and_run_jq_query, GiveUp, JQQuery
 from plot import LabeledGeoPoint
-from util import JSON
+from util import Data
 
 
 # JSON schema extraction
@@ -33,7 +33,7 @@ class NoRequiredSchemaBuilder(SchemaBuilder):
     EXTRA_STRATEGIES = (NoRequiredObject,)
 
 
-def extract_json_schema(content: JSON) -> dict:
+def extract_json_schema(content: Data) -> dict:
     builder = NoRequiredSchemaBuilder()
     builder.add_object(content)
     schema = builder.to_schema()
@@ -42,7 +42,7 @@ def extract_json_schema(content: JSON) -> dict:
 
 async def retrieve_artifact_content(
     artifact: Artifact, process: IChatBioAgentProcess
-) -> JSON:
+) -> Data:
     async with httpx.AsyncClient(follow_redirects=True) as internet:
         for url in artifact.get_urls():
             await process.log(
@@ -61,7 +61,8 @@ async def retrieve_artifact_content(
             raise ValueError()
 
 SYSTEM_PROMPT = """\
-You generate JQ query strings to extract map data from user-provided datasets.
+You generate JQ query strings to extract map data from user-provided datasets. Only respond with a single query string
+with valid JQ syntax.
 
 Specifically, the query should generate a list of objects with the following format:
 {
@@ -82,7 +83,7 @@ will crash and the user will be very upset!
 """
 
 async def extract_map_data_from_json(
-        request: str, source_content: str, schema: dict, artifact: Artifact, process: IChatBioAgentProcess
+        request: str, source_content: Data, schema: dict, artifact: Artifact, process: IChatBioAgentProcess
 ) -> list[LabeledGeoPoint] | None:
     await process.log("Generating JQ query string")
     try:

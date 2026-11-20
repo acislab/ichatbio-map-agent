@@ -1,10 +1,10 @@
 import json
 from typing import Iterable
 
+from procedures import extract_json_schema
 from pydantic import BaseModel
 
 from conftest import resource
-from util import extract_json_schema
 
 
 class MapCoordinateProperties(BaseModel):
@@ -76,6 +76,7 @@ def test_extract_schema_for_buried_data():
                     "properties": {
                         "latitude": {"type": "number"},
                         "longitude": {"type": "number"},
+                        "size": {"type": "integer"}
                     },
                     "type": "object",
                 },
