@@ -4,16 +4,15 @@ from typing import Union
 
 import instructor
 import jq
-
-import app_config
-from util import Data
 from ichatbio.types import Artifact
 from instructor import AsyncInstructor
 from instructor.exceptions import InstructorRetryException
 from openai import AsyncOpenAI
 from pydantic import BaseModel, Field, field_validator
 
+from app_config import settings, llm_access
 from plot import LabeledGeoPoint
+from util import Data
 
 MAX_CHARACTERS_TO_SHOW_AI = 1024 * 10
 MAX_SOURCE_PREVIEW_SIZE = 500
@@ -101,7 +100,7 @@ def _make_validating_response_model(source_content: Data, results_box: list):
 
 
 async def generate_and_run_jq_query(
-    system_prompt: str, request: str, schema: dict, source_content: Data, source_artifact: Artifact
+        system_prompt: str, request: str, schema: dict, source_content: Data, source_artifact: Artifact
 ) -> tuple[JQQuery | GiveUp, list[LabeledGeoPoint] | None]:
     source_meta = source_artifact.model_dump_json()
     preview = json.dumps(source_content)[:MAX_SOURCE_PREVIEW_SIZE]
@@ -115,8 +114,8 @@ async def generate_and_run_jq_query(
         {
             "role": "user",
             "content": "The JSON data to be processed have the JSON Schema definition that follows. Assume that fields "
-            'with no specified "type" are strings.\n\n'
-            + json.dumps(schema).replace(': {"type": "string"}', ""),
+                       'with no specified "type" are strings.\n\n'
+                       + json.dumps(schema).replace(': {"type": "string"}', ""),
         },  # Save some tokens
         {
             "role": "user",
@@ -129,9 +128,12 @@ async def generate_and_run_jq_query(
     response_model = _make_validating_response_model(source_content, results_box)
 
     try:
-        client: AsyncInstructor = instructor.from_openai(AsyncOpenAI())
+        client: AsyncInstructor = instructor.from_openai(
+            AsyncOpenAI(base_url=llm_access.get().base_url, api_key=llm_access.get().api_key)
+        )
+
         result = await client.chat.completions.create(
-            model=app_config.settings().llm,
+            model=settings().llm,
             temperature=0,
             response_model=response_model,
             messages=messages,
