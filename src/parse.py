@@ -5,6 +5,7 @@ from typing import Union
 import instructor
 import jq
 
+import app_config
 from util import Data
 from ichatbio.types import Artifact
 from instructor import AsyncInstructor
@@ -130,7 +131,7 @@ async def generate_and_run_jq_query(
     try:
         client: AsyncInstructor = instructor.from_openai(AsyncOpenAI())
         result = await client.chat.completions.create(
-            model="gpt-5.6-terra",
+            model=app_config.settings().llm,
             temperature=0,
             response_model=response_model,
             messages=messages,

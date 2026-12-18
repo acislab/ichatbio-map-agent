@@ -1,5 +1,5 @@
 import json
-from typing import override
+from typing import override, Any
 
 import dotenv
 from ichatbio.agent import IChatBioAgent
@@ -9,6 +9,7 @@ from ichatbio.types import AgentCard, AgentEntrypoint, Artifact
 from pydantic import BaseModel
 from starlette.applications import Starlette
 
+from app_config import reload, set_llm_credentials
 from plot import render_points_as_geojson
 from procedures import extract_map_data_from_json, retrieve_artifact_content, extract_json_schema
 
@@ -45,8 +46,12 @@ class MapAgent(IChatBioAgent):
             context: ResponseContext,
             request: str,
             entrypoint: str,
-            params: Parameters,
+            params: BaseModel | None,
+            metadata: dict[str, Any] | None = None
     ):
+        params: Parameters
+        set_llm_credentials(metadata)
+
         # Start a process to log the agent's actions
         async with context.begin_process(summary="Creating map data") as process:
             process: IChatBioAgentProcess
@@ -70,6 +75,7 @@ class MapAgent(IChatBioAgent):
 
 def create_app() -> Starlette:
     dotenv.load_dotenv()
+    reload()
     agent = MapAgent()
     app = build_agent_app(agent)
     return app
