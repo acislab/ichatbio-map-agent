@@ -72,6 +72,14 @@ class MapAgent(IChatBioAgent):
                 metadata={"format": "geojson"},
             )
 
+            await context.reply(
+                "Notice 1: If you want to make any changes or variations on this map, do NOT try to modify the GEOJSON"
+                " artifact I just provided. Any direct modifications will corrupt the artifact metadata and prevent the"
+                " map from being shown to the user. Similarly, do NOT ask me to modify a GEOJSON artifact such as the"
+                " one I just provided. It is missing a lot of context from the original JSON artifact and will likely"
+                " yield a bad result."
+            )
+
 
 def create_app() -> Starlette:
     dotenv.load_dotenv()
