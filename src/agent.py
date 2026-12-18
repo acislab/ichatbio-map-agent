@@ -28,7 +28,7 @@ class MapAgent(IChatBioAgent):
         return AgentCard(
             name="Map Agent",
             description="Visualizes geographic data on interactive maps.",
-            icon=None,
+            icon="https://raw.githubusercontent.com/acislab/ichatbio/refs/heads/main/icon.svg",
             documentation_url="https://github.com/acislab/ichatbio-map-agent",
             url=None,
             entrypoints=[
