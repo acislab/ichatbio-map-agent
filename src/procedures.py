@@ -7,7 +7,7 @@ from ichatbio.agent_response import IChatBioAgentProcess
 from ichatbio.types import Artifact
 from instructor.exceptions import InstructorRetryException
 
-from parse import _generate_and_run_jq_query, GiveUp, JQQuery
+from parse import generate_and_run_jq_query, GiveUp, JQQuery
 from plot import LabeledGeoPoint
 from util import Data
 
@@ -87,7 +87,7 @@ async def extract_map_data_from_json(
 ) -> list[LabeledGeoPoint] | None:
     await process.log("Generating JQ query string")
     try:
-        generation, query_result = await _generate_and_run_jq_query(
+        generation, query_result = await generate_and_run_jq_query(
             system_prompt=SYSTEM_PROMPT,
             request=request,
             schema=schema,

@@ -19,7 +19,7 @@ class Parameters(BaseModel):
 
 class MapAgent(IChatBioAgent):
     """
-    A simple example agent with a single entrypoint.
+    Transforms JSON artifacts into GEOJSON map data.
     """
 
     @override

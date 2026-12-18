@@ -99,7 +99,7 @@ def _make_validating_response_model(source_content: Data, results_box: list):
     return ResponseModel
 
 
-async def _generate_and_run_jq_query(
+async def generate_and_run_jq_query(
     system_prompt: str, request: str, schema: dict, source_content: Data, source_artifact: Artifact
 ) -> tuple[JQQuery | GiveUp, list[LabeledGeoPoint] | None]:
     source_meta = source_artifact.model_dump_json()

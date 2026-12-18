@@ -11,7 +11,7 @@ from ichatbio.agent_response import (
 
 import agent
 from conftest import resource
-from src.agent import MapAgent
+from agent import MapAgent
 
 
 @pytest.mark.httpx_mock(
